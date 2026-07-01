@@ -1,0 +1,26 @@
+# Dependency directories
+node_modules/
+**/node_modules/
+
+# Database files and directories
+db/
+**/db/
+*.db
+*.mv.db
+*.trace.db
+
+# Gradle build directories and files
+.gradle/
+**/build/
+**/bin/
+**/out/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# Log files
+*.log

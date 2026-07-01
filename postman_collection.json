@@ -1,0 +1,144 @@
+{
+	"info": {
+		"_postman_id": "8f88cf50-ea9b-449e-ae01-44755106ef39",
+		"name": "SmartLogix BFF API Collection",
+		"description": "Colección de endpoints para el orquestador BFF (Bffull3) en el puerto 8083.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Obtener Dashboard Consolidado",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8083/api/bff/dashboard",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8083",
+					"path": [
+						"api",
+						"bff",
+						"dashboard"
+					]
+				},
+				"description": "Obtiene la lista de todos los productos y todos los pedidos consolidando los detalles de stock de cada producto comprado."
+			},
+			"response": []
+		},
+		{
+			"name": "Registrar Producto",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"sku\": \"LAPTOP-ACER-001\",\n    \"nombre\": \"Laptop Acer Aspire 5\",\n    \"stock\": 15,\n    \"ubicacionBodega\": \"Bodega Central Santiago\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8083/api/bff/productos",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8083",
+					"path": [
+						"api",
+						"bff",
+						"productos"
+					]
+				},
+				"description": "Agrega un nuevo producto al microservicio de inventario a través de la interfaz del BFF."
+			},
+			"response": []
+		},
+		{
+			"name": "Registrar Pedido",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"clienteNombre\": \"Tienda de Calzado SpA\",\n    \"productoId\": 1,\n    \"cantidad\": 2,\n    \"total\": 1200000.0\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8083/api/bff/pedidos",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8083",
+					"path": [
+						"api",
+						"bff",
+						"pedidos"
+					]
+				},
+				"description": "Crea una nueva orden de venta en estado PENDIENTE en el microservicio de pedidos."
+			},
+			"response": []
+		},
+		{
+			"name": "Aprobar Pedido",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8083/api/bff/pedidos/1/aprobar",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8083",
+					"path": [
+						"api",
+						"bff",
+						"pedidos",
+						"1",
+						"aprobar"
+					]
+				},
+				"description": "Flujo de aprobación coordinado: valida el stock en inventario, realiza el descuento correspondiente y aprueba el pedido. Si no hay stock, el pedido es rechazado."
+			},
+			"response": []
+		},
+		{
+			"name": "Rechazar Pedido",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8083/api/bff/pedidos/1/rechazar",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8083",
+					"path": [
+						"api",
+						"bff",
+						"pedidos",
+						"1",
+						"rechazar"
+					]
+				},
+				"description": "Rechaza el pedido directamente sin modificar el inventario."
+			},
+			"response": []
+		}
+	]
+}
